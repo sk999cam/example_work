@@ -9,3 +9,9 @@ statsmodels
 scikit-image
 joblib
 pyvista
+h5py
+opencv-python
+Pillow
+psutil
+pyyaml
+vtk

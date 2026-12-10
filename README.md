@@ -2,7 +2,15 @@
 
 Example work from my PhD, "The Effective Modeling of Reverse Transition". Proprietary in-house code, notably the 3DNS solver, is confidential and not included. This repo mainly contains pre- and post-processing scripts, plus the reports and publications resulting from the work.
 
-## The study
+The repo holds two studies. Each folder follows the order of the work: pre-processing, running, post-processing.
+
+| Folder | Study | Status |
+|---|---|---|
+| `study_1_flat_plate_trips/` | DNS of a tripped boundary layer under turbine-like acceleration | Published: paper and slides in this repo |
+| `study_2_film_cooled/` | DNS, LES, IDDES and RANS of a film cooling hole | Paper in preparation: code only, no results |
+| `paper/`, `presentations/`, `figures/` | Manuscript, slides and two result figures for study 1 | |
+
+## Study 1: flat plate with trips
 
 Film cooling holes on a high-pressure turbine blade perturb the suction-surface boundary layer and can trip it to turbulence. The strong acceleration on the same surface can reverse that trip. I use direct numerical simulation (DNS) of a flat plate to find out which effect wins.
 
@@ -16,21 +24,13 @@ The plate carries an idealised blade loading: the Mach number rises to 0.5 at pe
 
 *Turbulent kinetic energy inside the boundary layer for the untripped case (top) and trips at x = 0.2, 0.3 and 0.45 (paper Fig. 8a).*
 
-The paper and slides in `paper/` and `presentations/` give the results.
-
-## Layout
-
-The folders follow the order of the work.
-
 ```
-common/              functions.py: shared library (file readers and writers, boundary layer
-                     integrals, plotting defaults) and the SLURM job templates
-01_preprocessing/    design the loading, build the case, generate inlet turbulence
-02_running/          submit, restart and download DNS runs on the cluster
-03_postprocessing/   convergence checks, mean flow, spectra, unsteady wall data, visualisation
-figures/             two result figures used in this README
-paper/               GPPS manuscript
-presentations/       seminar and conference slides
+study_1_flat_plate_trips/
+  common/              functions.py: shared library (file readers and writers, boundary layer
+                       integrals, plotting defaults) and the SLURM job templates
+  01_preprocessing/    design the loading, build the case, generate inlet turbulence
+  02_running/          submit, restart and download DNS runs on the cluster
+  03_postprocessing/   convergence checks, mean flow, spectra, unsteady wall data, visualisation
 ```
 
 ### 1. Pre-processing (`01_preprocessing/`)
@@ -75,7 +75,7 @@ The runs behind the paper used Isambard 3.
 | | `export_to_paraview.py` | Writes a 3D snapshot to VTK for ParaView. |
 | | `plot_flow_lr.py` | Slices through a low-resolution snapshot, with a NaN check. |
 
-## Paper and presentations
+### Paper and presentations
 
 | File | Content |
 |---|---|
@@ -84,20 +84,38 @@ The runs behind the paper used Isambard 3.
 | `presentations/2026-01_Whittle_Seminar.pdf` | Whittle Laboratory seminar, January 2026: the trip study, with early work on vortex structures. |
 | `presentations/2024-11_Whittle_Seminar.pdf` | Whittle Laboratory seminar, November 2024: motivation and the first constant-K simulations. |
 
+## Study 2: film cooling hole
+
+Study 1 replaced the coolant jet with a solid trip. Study 2 simulates the jet itself: a shaped cooling hole fed from a plenum, blowing into a flat-plate boundary layer with freestream turbulence. The same geometry runs at several levels of modelling (RANS, IDDES, LES, and DNS on three meshes of about 50, 100 and 193 million points) so that the models can be compared with the DNS point by point.
+
+**This folder has no results.** The study feeds a paper in preparation, so the figures, tables, findings and write-up stay out of the repo until that paper is published. I also removed result values from the script comments. The code shows the method.
+
+See `study_2_film_cooled/README.md` for the script list. The stages are:
+
+| Folder | Stage |
+|---|---|
+| `01_meshing/` | Pointwise Glyph scripts build the multi-block structured mesh around the hole. Python tools size the blocks, set point counts, coarsen the mesh into a family, and remove spacing jumps at block interfaces. |
+| `02_rans_precursor/` | STAR-CCM+ macros set up, run and export the RANS and IDDES cases on the same mesh. The RANS solution starts the DNS. |
+| `03_dns_setup_and_running/` | Converts the mesh and the RANS field into a DNS case, generates inlet turbulence, defines the statistics and samplers, and moves runs to and from three clusters. Includes the scaling study scripts. |
+| `04_postprocessing/` | Readers for the solver output, run checks, mean fields and budgets, probe spectra, SPOD and multi-resolution DMD of near-wall snapshots, two-point correlation lengths, vortex identification and rendering. |
+
 ## Using the scripts
 
-These are research scripts. Each one sets its case at the top of the file, and the case paths point to my data store (`/mnt/Tank/...`). You need the solver and its output to run them, so read them as a record of method.
+These are research scripts. The case paths point to my data stores (`/mnt/Tank/...`, `/mnt/Elements/...`). You need the solver and its output to run them, so read them as a record of method.
 
-The scripts import the shared library with `from functions import *`. Put `common/` on the Python path first:
+Study 1 scripts set the case at the top of the file and import the shared library with `from functions import *`:
 
 ```bash
 pip install -r requirements.txt
-export PYTHONPATH=$PWD/common
-python 01_preprocessing/make_case.py
+export PYTHONPATH=$PWD/study_1_flat_plate_trips/common
+python study_1_flat_plate_trips/01_preprocessing/make_case.py
 ```
+
+Study 2 scripts take arguments; each docstring gives the usage line.
 
 ## Left out
 
-- The 3DNS solver, its source, binaries and module files.
-- Other in-house tools: the compressible Blasius solver that `write_inlet_bl` calls, the synthetic inlet turbulence generator that `make_turbulence.py` feeds, and the MATLAB pre- and post-processing library.
+- The DNS solvers, their source, binaries and module files.
+- Other in-house tools: the compressible Blasius solver that `write_inlet_bl` calls, the synthetic inlet turbulence generator, the MATLAB pre- and post-processing library, and `fd_ops`, the Python copy of the solver's derivative operators that some study 2 scripts import.
+- Results, findings and write-up of study 2.
 - Simulation data. One case holds several hundred gigabytes.
