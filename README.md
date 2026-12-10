@@ -79,7 +79,7 @@ The runs behind the paper used Isambard 3.
 
 | File | Content |
 |---|---|
-| `paper/GPPS-TC-2026-0005_manuscript.pdf` | "The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines", GPPS Technical Conference, Montreal, September 2026. |
+| `paper/GPPS-TC-2026-0005_proceedings.pdf` | "The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines", Proceedings of the Global Power and Propulsion Society, GPPS Montreal26, September 2026. Proceedings version, licensed CC BY-NC-ND 4.0. |
 | `presentations/2026-09_GPPS_TC_presentation.pdf` | Conference slides for the paper. |
 | `presentations/2026-01_Whittle_Seminar.pdf` | Whittle Laboratory seminar, January 2026: the trip study, with early work on vortex structures. |
 | `presentations/2024-11_Whittle_Seminar.pdf` | Whittle Laboratory seminar, November 2024: motivation and the first constant-K simulations. |
