@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#SBATCH -p grace
+#SBATCH --job-name={name}
+#SBATCH --output=3DNS_%A.out
+#SBATCH --nodes={nodes}
+#SBATCH --ntasks={tasks}
+#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=1
+#SBATCH --exclusive
+
+module load PrgEnv-gnu
+
+# SOLVER_EXECUTABLE is the compiled 3DNS binary. The solver is not part of this repo.
+srun -n {tasks} SOLVER_EXECUTABLE
