@@ -8,7 +8,7 @@ The repo holds two studies. Each folder follows the order of the work: pre-proce
 |---|---|---|
 | `study_1_flat_plate_trips/` | DNS of a tripped boundary layer under turbine-like acceleration | Published: paper and slides in this repo |
 | `study_2_film_cooled/` | DNS, LES, IDDES and RANS of a film cooling hole | Paper in preparation: code only, no results |
-| `paper/`, `presentations/`, `figures/` | Manuscript, slides and two result figures for study 1 | |
+| `paper/`, `presentations/`, `figures/` | Paper, conference slides and two result figures for study 1 | |
 
 ## Study 1: flat plate with trips
 
@@ -64,7 +64,7 @@ The runs behind the paper used Isambard 3.
 | | `grid_resolution.py` | Grid spacing over Kolmogorov length and resolved entropy generation (Fig. 4). |
 | `2_mean_flow/` | `process_means.py` | Reduces the time-averaged solver output to one pickle per case. The plotting scripts read these pickles. |
 | | `GPPS_Plots.py` | Paper figures: loading and K (Fig. 5), boundary layer integral properties (Fig. 7), tke and production contours (Fig. 8, 12), integrated tke and its components (Fig. 9, 10). |
-| | `plot_flowfield_means.py` | Trip size comparison (Fig. 13) and the seminar figures. |
+| | `plot_flowfield_means.py` | Trip size comparison (Fig. 13) and further presentation figures. |
 | | `blayer_profiles.py` | Wall-normal profiles at chosen stations. |
 | `3_spectra/` | `ZFFT.py` | Spanwise spectra of v' along the plate (Fig. 11). |
 | `4_unsteady_wall_data/` | `plot_ucu_cf.py` | Instantaneous skin friction from wall snapshots, and the separation bubble location in each snapshot. |
@@ -81,8 +81,6 @@ The runs behind the paper used Isambard 3.
 |---|---|
 | `paper/GPPS-TC-2026-0005_proceedings.pdf` | "The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines", Proceedings of the Global Power and Propulsion Society, GPPS Montreal26, September 2026. Proceedings version, licensed CC BY-NC-ND 4.0. |
 | `presentations/2026-09_GPPS_TC_presentation.pdf` | Conference slides for the paper. |
-| `presentations/2026-01_Whittle_Seminar.pdf` | Whittle Laboratory seminar, January 2026: the trip study, with early work on vortex structures. |
-| `presentations/2024-11_Whittle_Seminar.pdf` | Whittle Laboratory seminar, November 2024: motivation and the first constant-K simulations. |
 
 ## Study 2: film cooling hole
 
